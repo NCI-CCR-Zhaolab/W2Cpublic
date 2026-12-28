@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="308" viewBox="0 0 1200 308" role="img" aria-labelledby="title description">
+  <title id="title">W2C: one marker, one trained model</title>
+  <desc id="description">A single-channel image enters a W2C model trained for its marker. The output has four times as many pixels in each lateral dimension. Fidelity and Perceptual are separate training configurations. The diagram is schematic, not a microscopy result.</desc>
+  <defs>
+    <pattern id="input-grid" width="18" height="18" patternUnits="userSpaceOnUse">
+      <rect width="18" height="18" fill="#dcece9"/>
+      <rect x="1" y="1" width="16" height="16" rx="2" fill="#8abfb6"/>
+    </pattern>
+    <pattern id="output-grid" width="4.5" height="4.5" patternUnits="userSpaceOnUse">
+      <rect width="4.5" height="4.5" fill="#dcece9"/>
+      <rect x="0.6" y="0.6" width="3.3" height="3.3" rx="0.5" fill="#449888"/>
+    </pattern>
+    <marker id="arrow" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+      <path d="M0,0 L8,4.5 L0,9" fill="none" stroke="#587381" stroke-width="1.5"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="1198" height="306" rx="20" fill="#f7fafb" stroke="#d9e4e9"/>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <text x="40" y="43" font-size="21" font-weight="700" fill="#173b4a">One marker. One trained model.</text>
+    <rect x="36" y="66" width="286" height="176" rx="14" fill="#ffffff" stroke="#d9e4e9"/>
+    <rect x="86" y="86" width="72" height="72" rx="4" fill="url(#input-grid)"/>
+    <text x="177" y="114" font-size="18" fill="#48616d">Input</text>
+    <text x="177" y="140" font-size="21" font-weight="700" fill="#173b4a">H × W</text>
+    <text x="179" y="194" text-anchor="middle" font-size="21" font-weight="700" fill="#173b4a">Single-channel image</text>
+    <text x="179" y="220" text-anchor="middle" font-size="17" fill="#48616d">Prepared for the chosen model</text>
+    <path d="M340,153 H403" stroke="#587381" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+    <rect x="426" y="66" width="348" height="176" rx="14" fill="#173b4a"/>
+    <text x="600" y="107" text-anchor="middle" font-size="24" font-weight="700" fill="#ffffff">Marker-specific W2C</text>
+    <text x="600" y="136" text-anchor="middle" font-size="17" fill="#dce9ef">Choose the matching trained weights</text>
+    <rect x="448" y="157" width="142" height="39" rx="7" fill="#d9f0e8"/>
+    <text x="519" y="183" text-anchor="middle" font-size="18" font-weight="700" fill="#155b49">Fidelity</text>
+    <rect x="610" y="157" width="142" height="39" rx="7" fill="#eee3f4"/>
+    <text x="681" y="183" text-anchor="middle" font-size="18" font-weight="700" fill="#654079">Perceptual</text>
+    <text x="600" y="222" text-anchor="middle" font-size="16" fill="#dce9ef">Separate training configurations</text>
+    <path d="M792,153 H855" stroke="#587381" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+    <rect x="878" y="66" width="286" height="176" rx="14" fill="#ffffff" stroke="#d9e4e9"/>
+    <rect x="913" y="86" width="72" height="72" rx="4" fill="url(#output-grid)"/>
+    <text x="1004" y="114" font-size="18" fill="#48616d">Output</text>
+    <text x="1004" y="140" font-size="21" font-weight="700" fill="#173b4a">4H × 4W</text>
+    <text x="1021" y="194" text-anchor="middle" font-size="21" font-weight="700" fill="#173b4a">Enhanced image</text>
+    <text x="1021" y="220" text-anchor="middle" font-size="17" fill="#48616d">Fourfold enlargement in X and Y</text>
+    <text x="600" y="279" text-anchor="middle" font-size="17" fill="#48616d">The larger pixel grid does not, by itself, establish an improvement in optical resolution.</text>
+  </g>
+</svg>

@@ -27,6 +27,8 @@ dist/
 *.png
 *.jpg
 *.jpeg
+!/docs/assets/fidelity-confocal.png
+!/docs/assets/perceptual-widefield.png
 *.npy
 *.npz
 *.zip

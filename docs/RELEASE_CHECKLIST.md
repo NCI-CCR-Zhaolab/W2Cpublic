@@ -28,7 +28,9 @@ public release.
 ## Clean release history
 
 This repository starts from the finalized release files with a new Git history.
-It contains no model weights, microscopy images or old research-repository commits.
+It contains no model weights, raw microscopy datasets or old research-repository commits.
+Two manuscript panels are included only as README illustrations; their source
+and unchanged-pixel exports are recorded in `assets/provenance.json`.
 Required source-code attribution and license notices are retained. Do not merge
 old repository history into this repository. Keep future weights and generated
 outputs outside commits, and check all branches before changing visibility.
@@ -47,8 +49,11 @@ Unit and workflow tests check dtype handling, image dimensions, checkpoint forma
 EMA loading, marker/group restrictions, paired cropping, registration direction,
 metrics, tiling, CLI behavior, overwrite prevention and a short training run.
 The separate reference check can compare an available checkpoint against BasicSR
-and the recorded metric definitions. The release scan rejects weights, microscopy
-files, symlinks, obvious secrets and lab-specific absolute paths.
+and the recorded metric definitions. The release scan rejects weights, unapproved
+microscopy files, symlinks, obvious secrets and lab-specific absolute paths.
+Only the two explicitly named, hash-verified figure PNGs are permitted. Adding a
+file elsewhere, changing either PNG or copying a new image into the same directory
+does not bypass the check.
 
 These checks do not establish optical resolution, specimen independence, biological
 accuracy, convergence of retraining, or equivalence on every whole-slide acquisition.
@@ -56,8 +61,10 @@ They are software checks, not new scientific benchmark results.
 
 ## What is deliberately not included
 
-No trained or initialization weights, patient/animal data, lab image collections,
+No trained or initialization weights, raw patient/animal datasets, lab image collections,
 private notebooks, manuscript drafts, correspondence, cluster job files, access
 tokens, FRCE links, or generated prediction files. Synthetic test data are created
 at runtime outside the source tree. Existing scientific source files are not edited
 by this release preparation.
+The two approved manuscript illustration panels are the only microscopy-image
+exports included; the complete source figures and manuscript remain outside the repo.

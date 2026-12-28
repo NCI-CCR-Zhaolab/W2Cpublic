@@ -1,6 +1,26 @@
 # Software verification
 
-## Release checks: 28 December 2026
+## README figure update: 28 December 2026
+
+- All 68 CPU tests passed on the source tree and the installed wheel, including
+  checks that the two approved figure
+  files are accepted only at their exact paths with the reviewed SHA-256 hashes.
+  Changed or additional images are rejected; weights remain excluded.
+- Figure 3A and Figure 5A were exported from the manuscript without changing
+  their decoded pixels. The exact crop rectangles, source hashes and display
+  conventions are recorded in `assets/provenance.json`.
+- The workflow SVG is a new static schematic with no third-party artwork,
+  external resources or executable content. The rendered diagram and README
+  layout were visually checked; relative documentation links were checked.
+- Lint, release scan, source archive and wheel builds passed. The source archive
+  includes only the two approved PNGs and their documentation. The wheel includes
+  neither images nor weights.
+- No model operations, training configurations, metric definitions or source-code
+  licenses changed. No new scientific results were generated.
+
+See GitHub Actions below for source and installed-wheel checks on the uploaded commit.
+
+## Initial code release checks: 28 December 2026
 
 - All 62 CPU tests passed on the source tree and again on the installed wheel.
   The wheel import location was checked explicitly.

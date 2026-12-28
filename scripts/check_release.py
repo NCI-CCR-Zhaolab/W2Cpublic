@@ -1,10 +1,21 @@
 """Read-only public-upload hygiene check. Run on the folder to upload."""
 
 import argparse
+import hashlib
 import json
 import os
 import re
 from pathlib import Path
+
+
+# Exact documentation exports only. Do not allow arbitrary images by directory
+# or extension: weights and raw/generated data must remain outside the release.
+APPROVED_FIGURES = {
+    "docs/assets/fidelity-confocal.png":
+        "c95615a1c57449c8d0b9b0322812484c29c58e2f94ce486a5963f039b1708c2e",
+    "docs/assets/perceptual-widefield.png":
+        "b73fbddb273db816cff2c36945d2dc5202e9b28a55ca62a184ecf189aca3c763",
+}
 
 
 def check(root):
@@ -59,6 +70,12 @@ def check(root):
             if p.is_symlink():
                 continue
             checked += 1
+            if rel in APPROVED_FIGURES:
+                if p.stat().st_size > 2_000_000:
+                    failures.append({"file": rel, "reason": "approved figure exceeds 2 MB"})
+                elif hashlib.sha256(p.read_bytes()).hexdigest() != APPROVED_FIGURES[rel]:
+                    failures.append({"file": rel, "reason": "approved figure hash mismatch"})
+                continue
             if p.suffix.lower() in forbidden or name == ".env" or name.startswith(".env."):
                 failures.append(
                     {"file": rel, "reason": "data, weight, private artifact or secret file"}
@@ -83,6 +100,10 @@ def check(root):
         "THIRD_PARTY_NOTICES.md",
         "licenses/BasicSR-Apache-2.0.txt",
         "licenses/Real-ESRGAN-BSD-3-Clause.txt",
+        "docs/assets/README.md",
+        "docs/assets/provenance.json",
+        "docs/assets/workflow.svg",
+        *APPROVED_FIGURES,
     ):
         if not (root / required).is_file():
             failures.append({"file": required, "reason": "required documentation missing"})
@@ -91,6 +112,7 @@ def check(root):
         "passed": not failures,
         "failures": failures,
         "scope": "Upload hygiene only, not a complete security or licensing audit",
+        "approved_documentation_images": sorted(APPROVED_FIGURES),
         "excluded_generated_directories": sorted(excluded),
         "upload_instruction": "Upload source files, not excluded local environments or build products",
     }

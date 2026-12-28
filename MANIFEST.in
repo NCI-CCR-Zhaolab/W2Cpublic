@@ -11,3 +11,6 @@ recursive-include scripts *.py
 recursive-include tests *.py
 recursive-include legacy *.py *.yaml *.md *.txt
 global-exclude *.pth *.pt *.ckpt *.safetensors *.onnx *.h5 *.hdf5 *.state *.pkl *.pickle *.tif *.tiff *.png *.npy *.npz *.pyc
+include docs/assets/workflow.svg
+include docs/assets/fidelity-confocal.png
+include docs/assets/perceptual-widefield.png

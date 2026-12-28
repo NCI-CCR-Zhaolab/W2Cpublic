@@ -1,8 +1,18 @@
 # W2C: Widefield2Confocal
 
-W2C enhances single-channel fluorescence microscopy images with a model trained
-for a specific marker. It uses the published ESRGAN RRDB network to enlarge the
-2D image grid by four in X and Y.
+**Marker-specific fluorescence image enhancement.**
+
+[![Software tests](https://github.com/NCI-CCR-Zhaolab/W2Cpublic/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/NCI-CCR-Zhaolab/W2Cpublic/actions/workflows/tests.yml)
+
+[Install](#install) · [Enhance an image](#enhance-an-image) ·
+[Train a model](#train-a-marker-specific-model) · [Request weights](models/README.md) ·
+[Manuscript examples](#examples-from-the-manuscript)
+
+W2C enhances 2D fluorescence images using a separate model for each marker.
+Both training configurations use the published ESRGAN RRDB generator and enlarge
+the image grid by four in X and Y.
+
+![W2C workflow: a single-channel image is processed by the matching marker-specific Fidelity or Perceptual model to produce a fourfold larger image grid.](docs/assets/workflow.svg)
 
 This repository contains image preparation, training, inference and image-quality
 evaluation code for two marker-specific training configurations:
@@ -18,8 +28,38 @@ Measured confocal reconstruction and transfer to acquired widefield images are
 separate evaluation tasks. A sharper appearance does not establish more accurate detail.
 
 **Weights are available for academic research upon reasonable request. Contact
-[Chen Zhao, chen.zhao@nih.gov](mailto:chen.zhao@nih.gov).** No model weights,
-microscopy data, or manuscript files are included in this repository.
+[Chen Zhao, chen.zhao@nih.gov](mailto:chen.zhao@nih.gov).** No model weights, raw
+microscopy datasets, or manuscript documents are included. The selected figure
+panels below are illustrations from the manuscript, not downloadable test data.
+
+## Examples from the manuscript
+
+### Fidelity: reconstruction of paired confocal images
+
+The same regions are shown from the acquired low-resolution input through to the
+measured high-resolution reference. Separate models were trained for DAPI, CD3,
+CD45 and panCK.
+
+[![Manuscript Figure 3A: matched DAPI, CD3, CD45 and panCK crops showing low-resolution input, bicubic interpolation, DFCAN, fine-tuned FluoResFM, W2C-Fidelity and the measured high-resolution reference.](docs/assets/fidelity-confocal.png)](docs/assets/fidelity-confocal.png)
+
+*Figure 3A. Display limits are shared within each marker row. Low-resolution
+inputs are enlarged by nearest-neighbor interpolation for display only. Scale
+bars: 5 µm. Click the figure to view it at full resolution.*
+
+### Perceptual: application to widefield images
+
+Each channel is enhanced with its matching W2C-Perceptual model, then combined
+for display. This is a separate widefield application, not the paired-confocal
+Fidelity comparison above.
+
+[![Manuscript Figure 5A: the same four-channel widefield region before and after W2C-Perceptual, with DAPI in blue, panCK in green, CD3 in yellow and CD45 in red.](docs/assets/perceptual-widefield.png)](docs/assets/perceptual-widefield.png)
+
+*Figure 5A. Each channel uses its own 0.5th–99.5th-percentile display window in
+each image. The panel illustrates appearance; it is not an intensity-matched
+comparison or a measurement of optical resolution. Scale bars: 20 µm.*
+
+The panels retain the manuscript pixels, labels and scale bars. See
+[figure sources and export details](docs/assets/README.md).
 
 ## Install
 
@@ -135,8 +175,9 @@ Developers can install the test tools and run the checks below. No lab data or
 weights are needed. See [verification results](docs/VERIFICATION.md) for coverage
 and remaining limitations.
 
-Run the upload scan on the source-only folder. It deliberately rejects locally
-added weights and image outputs, even when Git ignores them.
+Run the upload scan on the release folder. It accepts only the two approved,
+hash-verified manuscript PNGs; other locally added images and all weights are
+rejected, even when Git ignores them.
 
 ```bash
 python -m pip install -e ".[dev]"
@@ -156,6 +197,7 @@ tests/         Automated software tests
 scripts/       Release and reference-implementation checks
 legacy/        Framework components, both Perceptual stages and preparation
 docs/          Image conventions, methods, and release verification
+docs/assets/   Workflow diagram and two approved manuscript figure panels
 licenses/      Unchanged third-party license texts
 ```
 
