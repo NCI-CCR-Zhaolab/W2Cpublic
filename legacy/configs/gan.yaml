@@ -1,0 +1,126 @@
+# Paths are resolved by framework_train.py; do not run this template directly.
+name: resolved_by_launcher
+model_type: RealESRGANModel
+scale: 4
+num_gpu: 1
+manual_seed: 20260917
+high_order_degradation: false
+l1_gt_usm: false
+percep_gt_usm: false
+gan_gt_usm: false
+datasets:
+  train:
+    name: resolved_by_launcher_train
+    type: U16RealESRGANPairedDataset
+    dataroot_gt: null
+    dataroot_lq: null
+    meta_info: null
+    io_backend:
+      type: disk
+    gt_size: 256
+    use_hflip: true
+    use_rot: true
+    use_shuffle: true
+    num_worker_per_gpu: 6
+    batch_size_per_gpu: 12
+    dataset_enlarge_ratio: 1
+    prefetch_mode: null
+  val:
+    name: resolved_by_launcher_val
+    type: U16RealESRGANPairedDataset
+    dataroot_gt: null
+    dataroot_lq: null
+    meta_info: null
+    io_backend:
+      type: disk
+network_g:
+  type: RRDBNet
+  num_in_ch: 3
+  num_out_ch: 3
+  num_feat: 64
+  num_block: 23
+  num_grow_ch: 32
+network_d:
+  type: UNetDiscriminatorSN
+  num_in_ch: 3
+  num_feat: 64
+  skip_connection: true
+path:
+  pretrain_network_g: null
+  param_key_g: params_ema
+  strict_load_g: true
+  pretrain_network_d: null
+  param_key_d: params
+  strict_load_d: true
+  resume_state: null
+train:
+  ema_decay: 0.999
+  optim_g:
+    type: Adam
+    lr: 0.0001
+    weight_decay: 0.0
+    betas:
+    - 0.9
+    - 0.99
+  optim_d:
+    type: Adam
+    lr: 0.0001
+    weight_decay: 0.0
+    betas:
+    - 0.9
+    - 0.99
+  scheduler:
+    type: MultiStepLR
+    milestones:
+    - 4000
+    gamma: 0.5
+  total_iter: 5000
+  warmup_iter: -1
+  pixel_opt:
+    type: L1Loss
+    loss_weight: 1.0
+    reduction: mean
+  perceptual_opt:
+    type: PerceptualLoss
+    layer_weights:
+      conv1_2: 0.1
+      conv2_2: 0.1
+      conv3_4: 1.0
+      conv4_4: 1.0
+      conv5_4: 1.0
+    vgg_type: vgg19
+    use_input_norm: true
+    perceptual_weight: 1.0
+    style_weight: 0.0
+    range_norm: false
+    criterion: l1
+  gan_opt:
+    type: GANLoss
+    gan_type: vanilla
+    real_label_val: 1.0
+    fake_label_val: 0.0
+    loss_weight: 0.5
+  net_d_iters: 1
+  net_d_init_iters: 0
+val:
+  val_freq: 500
+  save_img: false
+  metrics:
+    psnr:
+      type: calculate_psnr
+      crop_border: 16
+      test_y_channel: false
+    ssim:
+      type: calculate_ssim
+      crop_border: 16
+      test_y_channel: false
+logger:
+  print_freq: 20
+  save_checkpoint_freq: 500
+  use_tb_logger: false
+  wandb:
+    project: null
+    resume_id: null
+dist_params:
+  backend: nccl
+  port: 29500

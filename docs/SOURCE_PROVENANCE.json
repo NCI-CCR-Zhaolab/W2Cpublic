@@ -1,0 +1,52 @@
+{
+  "source_description": "W2C research code snapshot retained with the 2D publication materials",
+  "original_git_commit": "not recorded; no commit identity inferred",
+  "legacy_files": [
+    {
+      "release_file": "legacy/realesrgan/archs/discriminator_arch.py",
+      "source_file": "realesrgan/archs/discriminator_arch.py",
+      "source_sha256": "7dadb69cb6649726096ef77d463fad9e733c59755b84d760f1d4e406da9a0b78",
+      "copied_unchanged": true
+    },
+    {
+      "release_file": "legacy/realesrgan/data/realesrgan_dataset.py",
+      "source_file": "realesrgan/data/realesrgan_dataset.py",
+      "source_sha256": "202645fd1bc2c6a46a5b31dfabcd4a60aa749ea9a835d7385c0af77099fa97ed",
+      "copied_unchanged": true
+    },
+    {
+      "release_file": "legacy/realesrgan/data/realesrgan_paired_dataset.py",
+      "source_file": "realesrgan/data/realesrgan_paired_dataset.py",
+      "source_sha256": "0564d425eebc51f0530f9b7808bb15fde9ca9001c9e5cf860c7d499ee2ffc808",
+      "copied_unchanged": true
+    },
+    {
+      "release_file": "legacy/realesrgan/data/u16_paired_dataset.py",
+      "source_file": "realesrgan/data/u16_paired_dataset.py",
+      "source_sha256": "7898aba38829fb565b8b576a2ad1c5ba8bc1f81f6bedb2a5817cb138b717c3eb",
+      "copied_unchanged": true
+    },
+    {
+      "release_file": "legacy/realesrgan/models/realesrgan_model.py",
+      "source_file": "realesrgan/models/realesrgan_model.py",
+      "source_sha256": "7f9e096e0374da3765ed4dbcf37679dbd37cb0f7ab3c336e6b0e64cc42b9ad2f",
+      "copied_unchanged": true
+    },
+    {
+      "release_file": "legacy/realesrgan/models/realesrnet_model.py",
+      "source_file": "realesrgan/models/realesrnet_model.py",
+      "source_sha256": "adc36f7680cebee483eb3aa1681210d428de953dd47977875dce20c814a006e5",
+      "copied_unchanged": true
+    }
+  ],
+  "portable_implementation": "New refactor; forward and metric parity checked. Not an identical historical training trajectory.",
+  "rrdb_attribution": "BasicSR 1.4.2 / ESRGAN; Apache-2.0; see THIRD_PARTY_NOTICES.md",
+  "metric_source_file": "evaluate_benchmark.py",
+  "metric_source_sha256": "aa664bd2656990ee6c80fa3665e7b4932e6c5af5e502c5001bbdf66165eea464",
+  "primary_checkpoint_hashes": {
+    "dapi": "63eb7da8d8401385ae955ca7505c308e8a889caa01f682947bcc0b0feccdaffc",
+    "cd3": "ce6245043facdf8d9af741e588ac8ef4962a80ffc85f10d03462b1a7985af61f",
+    "cd45": "1eb8d098063e73684aae59df57c759002e822a3756f7d56eef71fa171a2e4bc0",
+    "panck": "eaed3cef7de32d32e8e8d154264bdde66c29f8b57764a5d6855cb90395b33101"
+  }
+}

@@ -1,0 +1,4 @@
+pair_id,marker,field_id,group_id,split,lq,gt,registration_driver
+train_dapi_001,dapi,field_001,specimen_001,train,raw/field001_low.tif,raw/field001_high.tif,train_dapi_001
+val_dapi_002,dapi,field_002,specimen_002,val,raw/field002_low.tif,raw/field002_high.tif,val_dapi_002
+test_dapi_003,dapi,field_003,specimen_003,test,raw/field003_low.tif,raw/field003_high.tif,test_dapi_003

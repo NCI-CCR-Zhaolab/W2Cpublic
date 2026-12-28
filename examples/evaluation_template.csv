@@ -1,0 +1,2 @@
+pair_id,marker,field_id,group_id,method,reference,prediction
+test_dapi_003,dapi,field_003,specimen_003,W2C,prepared/test_reference.png,predictions/enhanced.tif

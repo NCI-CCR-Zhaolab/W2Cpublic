@@ -1,0 +1,65 @@
+{
+  "source": "Author-confirmed final Perceptual handoff, 17 December 2026",
+  "records": [
+    {
+      "source_file": "markers/dapi/train1.yml",
+      "source_sha256": "7265adc6625f45050d809e0d3fa3719c5634082119d7ac809536cffce72fdf79",
+      "release_file": "legacy/configs/perceptual_pretrain.yaml",
+      "changes": "Portable paths; explicit GPU count; metadata validation pairing; image/TensorBoard logging disabled. Scientific training settings retained."
+    },
+    {
+      "source_file": "markers/dapi/finetune.yml",
+      "source_sha256": "8426d96e0b9c9ae9fc7669d406bcfe2f5634ce3b974027c71c19e8c9bee88f0d",
+      "release_file": "legacy/configs/perceptual_paired.yaml",
+      "changes": "Portable paths; explicit GPU count; metadata validation pairing; image/TensorBoard logging disabled. Scientific training settings retained."
+    },
+    {
+      "source_file": "train_exact.py",
+      "source_sha256": "3f951a656f282f1995d6d24c1ad305b6fb81ecad552ff7334d97927d16af7051",
+      "release_file": "legacy/perceptual_pipeline.py",
+      "copied_unchanged": true
+    },
+    {
+      "marker": "dapi",
+      "selected_update": 640,
+      "checkpoint_sha256": "34efcd0e914f797c95896cd0249ec96b7b26015c19fa7b032cf3e518bd73cafa",
+      "initial_stage_selected_update": 1000,
+      "initial_stage_last_logged_update": 46000,
+      "paired_stage_last_logged_update": 2000,
+      "train_pairs": 904,
+      "validation_pairs": 228
+    },
+    {
+      "marker": "cd3",
+      "selected_update": 2440,
+      "checkpoint_sha256": "26c843e18c8242798227cb0daac20ead2141bacc6631b046a0c5e36a7214b92d",
+      "initial_stage_selected_update": 2000,
+      "initial_stage_last_logged_update": 49600,
+      "paired_stage_last_logged_update": 3180,
+      "train_pairs": 904,
+      "validation_pairs": 228
+    },
+    {
+      "marker": "cd45",
+      "selected_update": 400,
+      "checkpoint_sha256": "4227dce64733ba443b3d6005879546aab3ac98a212391fe9ff6e193a44922d4e",
+      "initial_stage_selected_update": 10000,
+      "initial_stage_last_logged_update": 49500,
+      "paired_stage_last_logged_update": 2160,
+      "train_pairs": 886,
+      "validation_pairs": 222
+    },
+    {
+      "marker": "panck",
+      "selected_update": 1540,
+      "checkpoint_sha256": "a00784b744f217fcb4018eb7b29d169b8b271201b9d9e4847ff16902277f2d99",
+      "initial_stage_selected_update": 2000,
+      "initial_stage_last_logged_update": 10300,
+      "paired_stage_last_logged_update": 10000,
+      "train_pairs": 120,
+      "validation_pairs": 30
+    }
+  ],
+  "weights_included": false,
+  "replay_note": "Portable wrappers do not reproduce an identical stochastic optimizer trajectory."
+}

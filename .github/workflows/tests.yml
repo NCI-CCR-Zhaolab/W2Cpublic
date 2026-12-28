@@ -1,0 +1,36 @@
+name: Software tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  cpu:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.11"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: python -m pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install ".[dev]"
+      - name: Test source code
+        run: python -m pytest -q -p no:cacheprovider
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+          PYTHONPATH: src
+      - run: ruff check --no-cache src tests scripts examples legacy/framework_train.py legacy/perceptual_train.py legacy/perceptual_worker.py legacy/perceptual_prepare.py
+      - run: python -m build
+      - run: python scripts/check_release.py
+      - name: Install and test the built wheel
+        run: |
+          python -m pip install --no-deps --force-reinstall dist/*.whl
+          python -c "import pathlib, sysconfig, w2c; assert pathlib.Path(sysconfig.get_paths()['purelib']).resolve() in pathlib.Path(w2c.__file__).resolve().parents"
+          python -m w2c --help
+          python -m pytest -q -p no:cacheprovider --import-mode=importlib
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"

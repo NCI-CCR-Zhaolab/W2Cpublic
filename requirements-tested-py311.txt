@@ -1,0 +1,10 @@
+# Tested direct runtime versions: Python 3.11, Linux, CPU.
+# Install the appropriate PyTorch CPU/CUDA build separately, then use this as
+# a pip constraints file: python -m pip install -c requirements-tested-py311.txt .
+torch==2.6.0
+numpy==1.26.4
+scipy==1.17.1
+scikit-image==0.25.2
+opencv-python-headless==4.11.0.86
+tifffile==2025.12.20
+PyYAML==6.0.4

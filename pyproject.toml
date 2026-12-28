@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "w2c-microscopy"
+version = "0.2.0"
+description = "Marker-specific 2D fluorescence image enhancement with W2C"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{name = "W2C contributors"}]
+license = "MIT AND Apache-2.0 AND BSD-3-Clause"
+license-files = ["LICENSE", "LICENSE-RealESRGAN", "LICENSE_STATUS.txt", "THIRD_PARTY_NOTICES.md", "licenses/*.txt"]
+dependencies = [
+  "torch>=2.6,<3", "numpy>=1.26,<2", "scipy>=1.11,<2",
+  "scikit-image>=0.22,<0.26", "opencv-python-headless>=4.8,<4.12",
+  "tifffile>=2023.9.26,<2026", "PyYAML>=6,<7",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<9", "build>=1.2,<2", "ruff>=0.8,<1"]
+
+[project.scripts]
+w2c = "w2c.cli:main"
+
+[project.urls]
+Repository = "https://github.com/NCI-CCR-Zhaolab/W2Cpublic"
+Issues = "https://github.com/NCI-CCR-Zhaolab/W2Cpublic/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]

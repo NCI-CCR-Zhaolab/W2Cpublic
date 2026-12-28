@@ -1,0 +1,15 @@
+SOURCE-CODE LICENSE AND MODEL-WEIGHT AVAILABILITY
+
+W2C-specific source code uses the existing MIT license. The LICENSE file and its
+copyright notice "Copyright (c) 2025 CCR, NCI" are retained unchanged.
+
+Included third-party code retains its existing licenses:
+- BasicSR RRDB architecture: Apache License 2.0, BasicSR Authors.
+- Real-ESRGAN training components: BSD 3-Clause, Xintao Wang.
+See licenses/ and THIRD_PARTY_NOTICES.md for the full notices and modifications.
+The package license expression lists these licenses together because the source
+distribution includes code under each license. It does not relicense upstream code.
+
+The weight-request policy is separate from the source-code license. W2C model
+weights are available for academic research upon reasonable request to
+Chen Zhao, chen.zhao@nih.gov. No weights are included in this repository.

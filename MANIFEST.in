@@ -1,0 +1,13 @@
+include README.md LICENSE LICENSE-RealESRGAN LICENSE_STATUS.txt THIRD_PARTY_NOTICES.md
+include .gitignore
+recursive-include .github *.yml
+include requirements-tested-py311.txt
+recursive-include licenses *.txt
+recursive-include configs *.yaml
+recursive-include docs *.md *.json
+recursive-include models *.md
+recursive-include examples *.py *.csv
+recursive-include scripts *.py
+recursive-include tests *.py
+recursive-include legacy *.py *.yaml *.md *.txt
+global-exclude *.pth *.pt *.ckpt *.safetensors *.onnx *.h5 *.hdf5 *.state *.pkl *.pickle *.tif *.tiff *.png *.npy *.npz *.pyc
