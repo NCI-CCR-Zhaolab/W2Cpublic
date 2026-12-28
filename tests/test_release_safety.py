@@ -7,6 +7,7 @@ import sys
 from pathlib import Path
 
 import pytest
+from PIL import Image
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -39,10 +40,9 @@ def test_scanner_flags_weights_and_links(tmp_path):
     assert any(r["reason"] == "symlink" for r in result["failures"])
 
 
-@pytest.mark.parametrize("name", ["fidelity-confocal.png", "perceptual-widefield.png"])
-def test_scanner_checks_exact_approved_figure_bytes(tmp_path, name):
+@pytest.mark.parametrize("relative", sorted(release_scanner().APPROVED_FIGURES))
+def test_scanner_checks_exact_approved_figure_bytes(tmp_path, relative):
     module = release_scanner()
-    relative = "docs/assets/" + name
     target = tmp_path / relative
     target.parent.mkdir(parents=True)
     original = (ROOT / relative).read_bytes()
@@ -82,6 +82,23 @@ def test_documentation_figure_provenance_matches_release():
     assert actual == expected
 
 
+@pytest.mark.parametrize("name", ["fidelity-details.png", "perceptual-details.png"])
+def test_detail_tiles_retain_source_pixels(name):
+    assets = ROOT / "docs/assets"
+    manifest = json.loads((assets / "provenance.json").read_text())
+    record = next(p for p in manifest["panels"] if p["file"] == name)
+    with Image.open(assets / record["source_file"]) as image:
+        source = image.convert("RGB")
+    with Image.open(assets / name) as image:
+        detail = image.convert("RGB")
+    for tile in record["tiles"]:
+        x, y, w, h = tile["crop_xywh"]
+        dx, dy = tile["destination_xy"]
+        assert source.crop((x, y, x + w, y + h)).tobytes() == detail.crop(
+            (dx, dy, dx + w, dy + h)
+        ).tobytes()
+
+
 def test_gitignore_keeps_algorithm_sources(tmp_path):
     if not shutil.which("git"):
         pytest.skip("Git is needed to check upload exclusion rules")
@@ -91,8 +108,7 @@ def test_gitignore_keeps_algorithm_sources(tmp_path):
         "legacy/realesrgan/data/u16_paired_dataset.py",
         "legacy/realesrgan/models/realesrgan_model.py",
         "models/README.md",
-        "docs/assets/fidelity-confocal.png",
-        "docs/assets/perceptual-widefield.png",
+        *release_scanner().APPROVED_FIGURES,
     ]
     excluded = [
         "data/pairs.csv",

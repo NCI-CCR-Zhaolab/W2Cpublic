@@ -11,10 +11,16 @@ from pathlib import Path
 # Exact documentation exports only. Do not allow arbitrary images by directory
 # or extension: weights and raw/generated data must remain outside the release.
 APPROVED_FIGURES = {
+    "docs/assets/training-strategies.png":
+        "801ad183de26635d77d8b9b7ad97a1674f51f1e3e74a79d2f77947dfb3b9536d",
     "docs/assets/fidelity-confocal.png":
         "c95615a1c57449c8d0b9b0322812484c29c58e2f94ce486a5963f039b1708c2e",
     "docs/assets/perceptual-widefield.png":
         "b73fbddb273db816cff2c36945d2dc5202e9b28a55ca62a184ecf189aca3c763",
+    "docs/assets/fidelity-details.png":
+        "3402d54f37959d376d6f287055a1dd327c07fa2d7e8bcaf6de9933d5e1e77e2c",
+    "docs/assets/perceptual-details.png":
+        "eacac7b2d864f4345a53932e6b0e78ae4101a46b040cd7ac4ecb16f29b310b1d",
 }
 
 

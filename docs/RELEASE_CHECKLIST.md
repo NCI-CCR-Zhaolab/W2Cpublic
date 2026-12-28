@@ -29,8 +29,9 @@ public release.
 
 This repository starts from the finalized release files with a new Git history.
 It contains no model weights, raw microscopy datasets or old research-repository commits.
-Two manuscript panels are included only as README illustrations; their source
-and unchanged-pixel exports are recorded in `assets/provenance.json`.
+One complete training diagram, two manuscript panels and two matched close-up
+layouts are included only as README illustrations. Their sources and unchanged
+microscopy pixels are documented in `assets/provenance.json`.
 Required source-code attribution and license notices are retained. Do not merge
 old repository history into this repository. Keep future weights and generated
 outputs outside commits, and check all branches before changing visibility.
@@ -51,8 +52,8 @@ metrics, tiling, CLI behavior, overwrite prevention and a short training run.
 The separate reference check can compare an available checkpoint against BasicSR
 and the recorded metric definitions. The release scan rejects weights, unapproved
 microscopy files, symlinks, obvious secrets and lab-specific absolute paths.
-Only the two explicitly named, hash-verified figure PNGs are permitted. Adding a
-file elsewhere, changing either PNG or copying a new image into the same directory
+Only the five explicitly named, hash-verified figure PNGs are permitted. Adding a
+file elsewhere, changing an approved PNG or copying a new image into the same directory
 does not bypass the check.
 
 These checks do not establish optical resolution, specimen independence, biological
@@ -66,5 +67,5 @@ private notebooks, manuscript drafts, correspondence, cluster job files, access
 tokens, FRCE links, or generated prediction files. Synthetic test data are created
 at runtime outside the source tree. Existing scientific source files are not edited
 by this release preparation.
-The two approved manuscript illustration panels are the only microscopy-image
-exports included; the complete source figures and manuscript remain outside the repo.
+Only the five approved figure PNGs are included. Raw images, complete results
+figures and the manuscript document remain outside the repository.

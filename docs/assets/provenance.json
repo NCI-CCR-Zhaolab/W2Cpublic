@@ -5,6 +5,16 @@
   "new_training_inference_or_scoring": false,
   "panels": [
     {
+      "file": "training-strategies.png",
+      "manuscript_panel": "Figure 2, complete",
+      "source_figure_sha256": "801ad183de26635d77d8b9b7ad97a1674f51f1e3e74a79d2f77947dfb3b9536d",
+      "source_figure_dimensions_wh": [3900, 3954],
+      "export_sha256": "801ad183de26635d77d8b9b7ad97a1674f51f1e3e74a79d2f77947dfb3b9536d",
+      "pixel_identity_verified": true,
+      "processing": "Byte-identical copy of the embedded manuscript figure",
+      "description": "Fidelity and Perceptual training; the direct-pair GAN branch is a separate benchmark comparator"
+    },
+    {
       "file": "fidelity-confocal.png",
       "manuscript_panel": "Figure 3A",
       "source_figure_sha256": "f20d8436e3732f8b55f454053aad3a45d90845b8e2d3ef86db982a15037cda67",
@@ -29,6 +39,50 @@
       "task": "Acquired widefield application using a separate Perceptual model for each marker",
       "display": "Separate 0.5th-99.5th percentile linear windows for each channel in each image",
       "scale_bars_um": 20
+    },
+    {
+      "file": "fidelity-details.png",
+      "manuscript_panel": "Figure 3A, centered details",
+      "source_file": "fidelity-confocal.png",
+      "source_figure_sha256": "c95615a1c57449c8d0b9b0322812484c29c58e2f94ce486a5963f039b1708c2e",
+      "export_sha256": "3402d54f37959d376d6f287055a1dd327c07fa2d7e8bcaf6de9933d5e1e77e2c",
+      "pixel_identity_verified": true,
+      "pixel_identity_scope": "Microscopy tiles only; headings and marker labels newly typeset",
+      "processing": "Centered half-width/half-height crop of each existing image tile; pasted without resizing, recoloring, contrast adjustment or filtering",
+      "selection": "All four manuscript marker examples retained; fixed geometric crop, not selected using metrics. Other comparison methods remain in the full Figure 3A view.",
+      "rows": ["DAPI", "CD3", "CD45", "panCK"],
+      "columns": ["Low-resolution input", "W2C-Fidelity", "High-resolution reference"],
+      "tiles": [
+        {"crop_xywh": [399, 413, 242, 242], "destination_xy": [24, 112]},
+        {"crop_xywh": [2480, 413, 242, 242], "destination_xy": [290, 112]},
+        {"crop_xywh": [3000, 413, 242, 242], "destination_xy": [556, 112]},
+        {"crop_xywh": [399, 970, 242, 242], "destination_xy": [24, 418]},
+        {"crop_xywh": [2480, 970, 242, 242], "destination_xy": [290, 418]},
+        {"crop_xywh": [3000, 970, 242, 242], "destination_xy": [556, 418]},
+        {"crop_xywh": [399, 1527, 242, 242], "destination_xy": [24, 724]},
+        {"crop_xywh": [2480, 1527, 242, 242], "destination_xy": [290, 724]},
+        {"crop_xywh": [3000, 1527, 242, 242], "destination_xy": [556, 724]},
+        {"crop_xywh": [399, 2084, 242, 242], "destination_xy": [24, 1030]},
+        {"crop_xywh": [2480, 2084, 242, 242], "destination_xy": [290, 1030]},
+        {"crop_xywh": [3000, 2084, 242, 242], "destination_xy": [556, 1030]}
+      ]
+    },
+    {
+      "file": "perceptual-details.png",
+      "manuscript_panel": "Figure 5A, centered details",
+      "source_file": "perceptual-widefield.png",
+      "source_figure_sha256": "b73fbddb273db816cff2c36945d2dc5202e9b28a55ca62a184ecf189aca3c763",
+      "export_sha256": "eacac7b2d864f4345a53932e6b0e78ae4101a46b040cd7ac4ecb16f29b310b1d",
+      "pixel_identity_verified": true,
+      "pixel_identity_scope": "Microscopy tiles only; headings and marker key newly typeset",
+      "processing": "Centered half-width/half-height crop of each existing image tile; pasted without resizing, recoloring, contrast adjustment or filtering",
+      "selection": "Same manuscript example; fixed geometric crop",
+      "display": "Retains separate 0.5th-99.5th percentile windows for each channel in each original image",
+      "columns": ["Widefield", "W2C-Perceptual"],
+      "tiles": [
+        {"crop_xywh": [977, 511, 540, 496], "destination_xy": [24, 84]},
+        {"crop_xywh": [2387, 511, 540, 496], "destination_xy": [596, 84]}
+      ]
     }
   ]
 }

@@ -14,3 +14,6 @@ global-exclude *.pth *.pt *.ckpt *.safetensors *.onnx *.h5 *.hdf5 *.state *.pkl 
 include docs/assets/workflow.svg
 include docs/assets/fidelity-confocal.png
 include docs/assets/perceptual-widefield.png
+include docs/assets/training-strategies.png
+include docs/assets/fidelity-details.png
+include docs/assets/perceptual-details.png

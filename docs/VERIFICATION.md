@@ -1,5 +1,21 @@
 # Software verification
 
+## Manuscript figure and close-up revision: 28 December 2026
+
+- The README now opens with the manuscript's complete Figure 2, copied without
+  changing its bytes. The previous schematic is no longer displayed.
+- Centered close-ups were added from the existing Figure 3A and 5A panels. All
+  four Fidelity markers remain, and both full overview panels remain available.
+  The image tiles were copied without resampling or display adjustments.
+- All 73 CPU tests passed on the source tree. These include exact file-hash
+  checks for five approved PNGs and pixel-for-pixel comparisons of every
+  close-up tile against its source panel.
+- Lint, the upload scan, documentation links and package builds passed. The
+  source archive contains exactly the five approved PNGs; the wheel contains
+  neither images nor weights. The rendered README and figures were inspected.
+- Model code, training configurations, metric definitions, dependencies and
+  licenses are unchanged. No new training, inference or scoring was performed.
+
 ## README figure update: 28 December 2026
 
 - All 68 CPU tests passed on the source tree and the installed wheel, including

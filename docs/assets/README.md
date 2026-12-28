@@ -3,16 +3,19 @@
 These illustrations accompany the W2C code. They are not example input files,
 model weights or a substitute for the underlying evaluation data.
 
-## Workflow
+## Training figure
 
-`workflow.svg` is an original, editable schematic of inference with a
-marker-specific model. The grids are schematic, not microscopy images. It uses
-no BioRender assets or third-party artwork. Fidelity and Perceptual are separate
-training configurations; choosing a recipe does not retrain the supplied weights.
+`training-strategies.png` is the complete Figure 2 from the W2C manuscript,
+revision 4.12, copied without changing the file. It replaces the generic workflow
+schematic at the top of the README. The green direct-pair GAN branch is a separate
+benchmark comparator, not a third W2C configuration.
+
+The previous `workflow.svg` is retained as an unused schematic; it is not shown
+in the current README.
 
 ## Manuscript panels
 
-The two PNGs are panel A from Figures 3 and 5 of the W2C manuscript, revision 4.12.
+The two overview PNGs are panel A from Figures 3 and 5 of the same manuscript.
 Only the surrounding panels were removed. There was no resampling, sharpening,
 denoising, recoloring or change to contrast. All pixels in each exported rectangle
 were verified against the corresponding manuscript image. The figure labels,
@@ -26,6 +29,28 @@ marker keys and scale bars are retained. PNG metadata was removed for web export
 The full source images were 3429 × 3810 and 3900 × 3780 pixels, respectively.
 The export coordinates are **figure-image pixels**, not microscope coordinates.
 Hashes and export details are in [provenance.json](provenance.json).
+
+## Matched close-ups
+
+`fidelity-details.png` and `perceptual-details.png` show the centered half of each
+image's width and height. The crop rule is identical across corresponding panels;
+no new fields were selected. The close-ups are placed more prominently so that
+the existing details are easier to compare at normal browser size.
+
+- Fidelity retains all four markers and shows input, W2C-Fidelity and reference.
+  The full six-column comparison remains available directly below it in the README.
+- Perceptual retains the same widefield pair and four-channel color key.
+- Image tiles are copied pixel for pixel from the overview PNGs. Only titles,
+  marker labels and layout are new. No resizing, contrast changes, sharpening,
+  denoising or recoloring were applied to the tiles.
+- The close-ups omit scale bars rather than introduce a new calibration. The
+  overview panels retain their original scale bars. Cropping is a display change,
+  not an additional resolution gain.
+
+The manifest lists each source rectangle and its position in the new layout.
+Automated tests verify that every close-up tile has exactly the same decoded
+pixels as its source. These coordinates refer to the rendered figure, not raw
+microscope images.
 
 ### Interpretation
 

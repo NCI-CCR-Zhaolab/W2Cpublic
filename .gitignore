@@ -29,6 +29,9 @@ dist/
 *.jpeg
 !/docs/assets/fidelity-confocal.png
 !/docs/assets/perceptual-widefield.png
+!/docs/assets/training-strategies.png
+!/docs/assets/fidelity-details.png
+!/docs/assets/perceptual-details.png
 *.npy
 *.npz
 *.zip
