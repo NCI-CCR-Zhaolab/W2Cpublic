@@ -6,16 +6,15 @@
 
 [Install](#install) · [Enhance an image](#enhance-an-image) ·
 [Train a model](#train-a-marker-specific-model) · [Request weights](models/README.md) ·
-[Manuscript examples](#examples-from-the-manuscript)
+[Examples](#examples)
 
 W2C enhances 2D fluorescence images using a separate model for each marker.
 Both training configurations use the published ESRGAN RRDB generator and enlarge
 the image grid by four in X and Y.
 
-[![Manuscript Figure 2: the W2C-Fidelity and W2C-Perceptual training strategies, with a separate direct-pair GAN comparator.](docs/assets/training-strategies.png)](docs/assets/training-strategies.png)
+[![W2C-Fidelity and W2C-Perceptual training strategies, with a separate direct-pair GAN comparator.](docs/assets/training-strategies.png)](docs/assets/training-strategies.png)
 
-*Training strategies from manuscript Figure 2. The green direct-pair GAN branch
-is a benchmark comparator, not a third W2C configuration. Click to enlarge.*
+*The green direct-pair GAN branch is a benchmark comparator.*
 
 This repository contains image preparation, training, inference and image-quality
 evaluation code for two marker-specific training configurations:
@@ -35,7 +34,7 @@ separate evaluation tasks. A sharper appearance does not establish more accurate
 microscopy datasets, or manuscript documents are included. The selected figure
 panels below are illustrations from the manuscript, not downloadable test data.
 
-## Examples from the manuscript
+## Examples
 
 ### Fidelity: reconstruction of paired confocal images
 
@@ -43,50 +42,21 @@ The same regions are shown from the acquired low-resolution input through to the
 measured high-resolution reference. Separate models were trained for DAPI, CD3,
 CD45 and panCK.
 
-[![Matched close-ups from Figure 3A: low-resolution input, W2C-Fidelity and measured high-resolution reference for DAPI, CD3, CD45 and panCK.](docs/assets/fidelity-details.png)](docs/assets/fidelity-details.png)
+[![Matched DAPI, CD3, CD45 and panCK images: low-resolution input, bicubic interpolation, DFCAN, fine-tuned FluoResFM, W2C-Fidelity and measured high-resolution reference.](docs/assets/fidelity-confocal.png)](docs/assets/fidelity-confocal.png)
 
-*Centered close-ups from Figure 3A. Each shows half the width and height of the
-original panel, with unchanged display limits. Low-resolution inputs use
-nearest-neighbor enlargement for display only. The full comparison below retains
-the other methods and scale bars.*
-
-<details>
-<summary>View the full Figure 3A comparison, including other methods</summary>
-
-[![Manuscript Figure 3A: matched DAPI, CD3, CD45 and panCK crops showing low-resolution input, bicubic interpolation, DFCAN, fine-tuned FluoResFM, W2C-Fidelity and the measured high-resolution reference.](docs/assets/fidelity-confocal.png)](docs/assets/fidelity-confocal.png)
-
-*Figure 3A. Display limits are shared within each marker row. Low-resolution
-inputs are enlarged by nearest-neighbor interpolation for display only. Scale
-bars: 5 µm. Click the figure to view it at full resolution.*
-
-</details>
+*Shared display limits within each row. Scale bars: 5 µm. Click to enlarge.*
 
 ### Perceptual: application to widefield images
 
 Each channel is enhanced with its matching W2C-Perceptual model, then combined
-for display. This is a separate widefield application, not the paired-confocal
-Fidelity comparison above.
+for display.
 
-[![Matched central close-ups from Figure 5A: widefield input and W2C-Perceptual, with DAPI in blue, panCK in green, CD3 in yellow and CD45 in red.](docs/assets/perceptual-details.png)](docs/assets/perceptual-details.png)
+[![Matched widefield and W2C-Perceptual close-ups, with DAPI in blue, panCK in green, CD3 in yellow and CD45 in red.](docs/assets/perceptual-details.png)](docs/assets/perceptual-details.png)
 
-*Centered close-ups from Figure 5A, showing half the width and height of each
-original panel. The paper's separate 0.5th–99.5th-percentile display windows for
-each channel in each image are unchanged. This illustrates appearance, not an
-intensity-matched comparison or a measurement of optical resolution.*
+*Matched close-ups. Display contrast is set separately for each channel and image.*
 
-<details>
-<summary>Full Figure 5A view with scale bars</summary>
-
-[![Manuscript Figure 5A: the same four-channel widefield region before and after W2C-Perceptual.](docs/assets/perceptual-widefield.png)](docs/assets/perceptual-widefield.png)
-
-*Original manuscript panel. Scale bars: 20 µm. The same display conventions apply
-to the overview and close-ups.*
-
-</details>
-
-Only the crop and layout changed; microscopy pixels were not altered. The full
-panels retain their original labels and scale bars. See
-[figure sources and export details](docs/assets/README.md).
+[Full widefield view with scale bars](docs/assets/perceptual-widefield.png) ·
+[Figure sources and display settings](docs/assets/README.md)
 
 ## Install
 

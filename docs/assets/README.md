@@ -34,12 +34,14 @@ Hashes and export details are in [provenance.json](provenance.json).
 
 `fidelity-details.png` and `perceptual-details.png` show the centered half of each
 image's width and height. The crop rule is identical across corresponding panels;
-no new fields were selected. The close-ups are placed more prominently so that
-the existing details are easier to compare at normal browser size.
+no new fields were selected. These layouts make the existing details easier to
+compare at normal browser size.
 
-- Fidelity retains all four markers and shows input, W2C-Fidelity and reference.
-  The full six-column comparison remains available directly below it in the README.
-- Perceptual retains the same widefield pair and four-channel color key.
+- The README displays the full six-column Fidelity comparison, with all four
+  markers and the original scale bars. The earlier `fidelity-details.png` layout
+  is retained here but is no longer displayed on the main page.
+- The README displays the Perceptual close-up, retaining the same widefield pair
+  and four-channel color key. A link below it opens the full view with scale bars.
 - Image tiles are copied pixel for pixel from the overview PNGs. Only titles,
   marker labels and layout are new. No resizing, contrast changes, sharpening,
   denoising or recoloring were applied to the tiles.
